@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RYOTA . Full-Stack Engineer Portfolio</title>
+  <meta name="description" content="フルスタックエンジニアを目指す Ryota のポートフォリオ。コードで体験をつくります。" />
+
+  <!-- OGP（SNS共有時の見た目）。画像は後で差し替えてください -->
+  <meta property="og:title" content="RYOTA . Portfolio" />
+  <meta property="og:description" content="コードで、体験をつくる。" />
+  <meta property="og:type" content="website" />
+
+  <!-- フォント（Google Fonts）。display=swap で文字が消える時間をなくす -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+
+  <!-- JS が有効なときだけ出現アニメ用に隠す（無効なら全文がそのまま見える） -->
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- スクロール進捗バー（一番上） -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- カーソル追従（タッチ端末・reduced-motion では非表示） -->
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <!-- ============ ナビゲーション ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo" data-magnetic>RYOTA<span>®</span></a>
+    <nav class="nav__links" aria-label="メインナビゲーション">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#works">Works</a>
+    </nav>
+    <a href="#contact" class="btn btn--ghost nav__cta" data-magnetic>お問い合わせ</a>
+  </header>
+
+  <main id="top">
+    <!-- ============ ヒーロー ============ -->
+    <section class="hero" id="hero">
+      <!-- カーソルに連動して動く2D図形（パララックス） -->
+      <div class="hero__shapes" id="heroShapes" aria-hidden="true">
+        <span class="shape shape--ring" data-depth="0.06"></span>
+        <span class="shape shape--blob" data-depth="0.12"></span>
+        <span class="shape shape--bar" data-depth="0.04"></span>
+        <span class="shape shape--dot" data-depth="0.18"></span>
+      </div>
+
+      <div class="hero__inner">
+        <p class="eyebrow reveal">Full-Stack Engineer 志望</p>
+        <h1 class="hero__title">
+          <span class="reveal reveal--up">コードで、</span>
+          <span class="reveal reveal--up">体験を<em>つくる</em>。</span>
+        </h1>
+        <p class="hero__sub reveal">
+          学びながら、手を動かしながら。小さなアイデアを動くプロダクトに変えていく Ryota のポートフォリオです。
+        </p>
+        <div class="hero__actions reveal">
+          <a href="#works" class="btn btn--solid" data-magnetic>制作物を見る</a>
+          <a href="#contact" class="btn btn--ghost" data-magnetic>お問い合わせ</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ マーキー（横スクロール文字） ============ -->
+    <section class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="marqueeTrack">
+        <span>JavaScript</span><i>/</i><span>HTML</span><i>/</i><span>CSS</span><i>/</i>
+        <span>React</span><i>/</i><span>Node.js</span><i>/</i><span>UI / UX</span><i>/</i>
+        <span>Git</span><i>/</i><span>Figma</span><i>/</i>
+        <span>JavaScript</span><i>/</i><span>HTML</span><i>/</i><span>CSS</span><i>/</i>
+        <span>React</span><i>/</i><span>Node.js</span><i>/</i><span>UI / UX</span><i>/</i>
+        <span>Git</span><i>/</i><span>Figma</span><i>/</i>
+      </div>
+    </section>
+
+    <!-- ============ About ============ -->
+    <section class="about" id="about">
+      <div class="about__media reveal">
+        <!-- ↓ 自分の写真に差し替えてください（横900 x 縦1100 くらいが目安） -->
+        <img src="https://picsum.photos/seed/ryota-portrait/900/1100" alt="Ryota のポートレート" loading="lazy" />
+        <div class="about__badge">現在 学習中</div>
+      </div>
+      <div class="about__body">
+        <h2 class="reveal reveal--up">つくることで、<br />いちばん速く学ぶ。</h2>
+        <p class="reveal">
+          はじめまして、Ryota です。フルスタックエンジニアを目指して、フロントエンドからバックエンドまで一通り触りながら学んでいます。
+        </p>
+        <p class="reveal">
+          いまは JavaScript を中心に、見た目だけでなく「触っていて気持ちいい」体験まで含めて設計できるエンジニアになることが目標です。
+        </p>
+        <ul class="about__facts">
+          <li class="reveal"><span class="num" data-count="2025">0</span><small>学習を始めた年</small></li>
+          <li class="reveal"><span class="num" data-count="12">0</span><small>つくった小さな制作物</small></li>
+          <li class="reveal"><span class="num" data-count="3">0</span><small>得意になりたい言語</small></li>
+        </ul>
+        <!-- ↑ 数字は自分の実績に書き換えてください -->
+      </div>
+    </section>
+
+    <!-- ============ Skills（均等3カラムを避けた非対称グリッド） ============ -->
+    <section class="skills" id="skills">
+      <header class="section-head">
+        <h2 class="reveal reveal--up">できること</h2>
+      </header>
+      <div class="skills__grid">
+        <article class="skill skill--lead reveal">
+          <h3>フロントエンド</h3>
+          <p>HTML / CSS / JavaScript を土台に、レスポンシブで動きのある UI をつくります。いまは React を学習中です。</p>
+          <div class="skill__tags">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span>
+          </div>
+        </article>
+        <article class="skill reveal">
+          <h3>バックエンド</h3>
+          <p>Node.js と API の基礎を学び、データの流れを理解しながら開発しています。</p>
+          <div class="skill__tags"><span>Node.js</span><span>REST API</span></div>
+        </article>
+        <article class="skill reveal">
+          <h3>デザイン</h3>
+          <p>Figma でワイヤーから整え、UI / UX を意識した画面設計をします。</p>
+          <div class="skill__tags"><span>Figma</span><span>UI / UX</span></div>
+        </article>
+        <article class="skill skill--wide reveal">
+          <h3>これから伸ばすところ</h3>
+          <p>TypeScript、テスト、データベース設計。動くものを増やしながら、少しずつ守備範囲を広げています。</p>
+          <div class="skill__tags"><span>TypeScript</span><span>Testing</span><span>SQL</span><span>Git</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ Works（制作物） ============ -->
+    <section class="works" id="works">
+      <header class="section-head section-head--split">
+        <p class="eyebrow reveal">Selected Works</p>
+        <h2 class="reveal reveal--up">つくったもの</h2>
+      </header>
+      <div class="works__grid">
+        <!-- ↓ project-1 などは自分の作品に差し替え。画像 URL も実物に -->
+        <a class="work work--big reveal" href="#" data-tilt>
+          <div class="work__img"><img src="https://picsum.photos/seed/project-task/1200/800" alt="" loading="lazy" /></div>
+          <div class="work__meta">
+            <span class="work__no">01</span>
+            <h3>タスク管理アプリ</h3>
+            <p>JavaScript で動く、シンプルな ToDo 管理アプリ。</p>
+          </div>
+        </a>
+        <a class="work reveal" href="#" data-tilt>
+          <div class="work__img"><img src="https://picsum.photos/seed/project-weather/900/700" alt="" loading="lazy" /></div>
+          <div class="work__meta">
+            <span class="work__no">02</span>
+            <h3>お天気ダッシュボード</h3>
+            <p>API から天気を取得して表示。</p>
+          </div>
+        </a>
+        <a class="work reveal" href="#" data-tilt>
+          <div class="work__img"><img src="https://picsum.photos/seed/project-landing/900/700" alt="" loading="lazy" /></div>
+          <div class="work__meta">
+            <span class="work__no">03</span>
+            <h3>架空ブランドの LP</h3>
+            <p>アニメーション付きのランディングページ。</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ Contact ============ -->
+    <section class="contact" id="contact">
+      <div class="contact__inner">
+        <h2 class="reveal reveal--up">いっしょに<br />なにかつくりませんか。</h2>
+        <p class="reveal">お仕事のご相談、学習仲間、なんでも歓迎です。お気軽にどうぞ。</p>
+        <a href="mailto:ryotagu.business@gmail.com" class="btn btn--solid btn--lg reveal" data-magnetic>お問い合わせ</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Ryota</span>
+    <a href="https://github.com/ryotagubusiness-B1z" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
